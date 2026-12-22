@@ -176,7 +176,7 @@ with tab_history:
                 "No Irregularity Found": COLORS["success"],
             }
             st.plotly_chart(
-                plot_donut_counts(metrics["status_counts"], status_cmap, "Inspection Status Breakdown", height=320),
+                plot_donut_counts(metrics["status_counts"], status_cmap, "Inspection Status Breakdown", height=380),
                 width="stretch",
             )
             if metrics["high_risk_hit_rate_pct"] is not None:

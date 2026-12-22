@@ -77,7 +77,14 @@ with c1:
                 },
                 text_auto=".2s",
             )
-            fig.update_layout(title="Portfolio Energy Balance", showlegend=False, height=330, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+            fig.update_layout(
+                title=dict(text="Portfolio Energy Balance", font=dict(size=14, color=COLORS["primary"]), x=0.02, y=0.96, yanchor="top", yref="container"),
+                showlegend=False,
+                height=350,
+                margin=dict(l=20, r=20, t=58, b=46),
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+            )
             st.plotly_chart(fig, width="stretch")
         else:
             st.info("Energy balance chart requires mapped `Input Energy` and `Billed Energy` columns.")
@@ -95,7 +102,14 @@ with c2:
                 color_continuous_scale=["#16A36A", "#F4A62A", "#DC4545"],
                 labels={"region": "Zone / Region", "avg_atc_loss_pct": "Avg AT&C Loss (%)"},
             )
-            fig_r.update_layout(title="Average AT&C Loss by Zone / Region", height=330, coloraxis_showscale=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+            fig_r.update_layout(
+                title=dict(text="Average AT&C Loss by Zone / Region", font=dict(size=14, color=COLORS["primary"]), x=0.02, y=0.96, yanchor="top", yref="container"),
+                height=350,
+                margin=dict(l=20, r=20, t=58, b=52),
+                coloraxis_showscale=False,
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+            )
             st.plotly_chart(fig_r, width="stretch")
         else:
             st.info("Map a `Date / Period` or `Zone / Division / Circle` column to view trends and regional comparisons.")
@@ -106,7 +120,15 @@ if not trends_df.empty and "unaccounted_energy" in trends_df.columns and trends_
         fig_u.add_trace(go.Bar(x=trends_df["period"], y=trends_df["input_energy"], name="Input Energy", marker_color=COLORS["secondary"]))
         fig_u.add_trace(go.Bar(x=trends_df["period"], y=trends_df["billed_energy"], name="Billed Energy", marker_color=COLORS["accent"]))
         fig_u.add_trace(go.Scatter(x=trends_df["period"], y=trends_df["unaccounted_energy"], name="Unaccounted Energy", mode="lines+markers", line=dict(color=COLORS["danger"], width=2.5)))
-        fig_u.update_layout(title="Monthly Energy Input, Billed & Unaccounted Loss", barmode="group", height=330, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+        fig_u.update_layout(
+            title=dict(text="Monthly Energy Input, Billed & Unaccounted Loss", font=dict(size=14, color=COLORS["primary"]), x=0.02, y=0.96, yanchor="top", yref="container"),
+            barmode="group",
+            height=360,
+            margin=dict(l=20, r=20, t=58, b=76),
+            legend=dict(orientation="h", yanchor="top", y=-0.20, xanchor="center", x=0.5),
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+        )
         st.plotly_chart(fig_u, width="stretch")
 
 # Investigation areas table

@@ -101,8 +101,10 @@ with v1:
                 labels={"risk_probability_pct": "Predicted Risk Probability (%)", "predicted_class": "Class"},
             )
             fig.update_layout(
-                title="Risk Probability Distribution",
-                height=340,
+                title=dict(text="Risk Probability Distribution", font=dict(size=14, color=COLORS["primary"]), x=0.02, y=0.96, yanchor="top", yref="container"),
+                height=360,
+                margin=dict(l=20, r=20, t=58, b=76),
+                legend=dict(orientation="h", yanchor="top", y=-0.20, xanchor="center", x=0.5),
                 paper_bgcolor="rgba(0,0,0,0)",
                 plot_bgcolor="rgba(0,0,0,0)",
             )

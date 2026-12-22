@@ -96,13 +96,19 @@ with c1:
             )
         else:
             fig_h = px.histogram(anom_df, x="anomaly_score", color="anomaly_status", color_discrete_map=ANOMALY_COLORS, nbins=25)
-            fig_h.update_layout(height=340, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+            fig_h.update_layout(
+                height=360,
+                margin=dict(l=20, r=20, t=42, b=72),
+                legend=dict(orientation="h", yanchor="top", y=-0.20, xanchor="center", x=0.5),
+                paper_bgcolor="rgba(0,0,0,0)",
+                plot_bgcolor="rgba(0,0,0,0)",
+            )
             st.plotly_chart(fig_h, width="stretch")
 
 with c2:
     with st.container(border=True):
         st.plotly_chart(
-            plot_donut_counts(vc, ANOMALY_COLORS, "Anomaly Classification Split", height=320),
+            plot_donut_counts(vc, ANOMALY_COLORS, "Anomaly Classification Split", height=360),
             width="stretch",
         )
         fig_box = px.histogram(

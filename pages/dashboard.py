@@ -157,11 +157,11 @@ d1, d2, d3 = st.columns(3, gap="medium")
 with d1:
     with st.container(border=True):
         rc = risk_df["risk_level"].value_counts().to_dict() if not risk_df.empty else {}
-        st.plotly_chart(plot_donut_counts(rc, RISK_COLORS, "Risk Tier Distribution", height=275), width="stretch")
+        st.plotly_chart(plot_donut_counts(rc, RISK_COLORS, "Risk Tier Distribution", height=360), width="stretch")
 with d2:
     with st.container(border=True):
         ac = anom_df["anomaly_status"].value_counts().to_dict() if not anom_df.empty else {}
-        st.plotly_chart(plot_donut_counts(ac, ANOMALY_COLORS, "Anomaly Signal Distribution", height=275), width="stretch")
+        st.plotly_chart(plot_donut_counts(ac, ANOMALY_COLORS, "Anomaly Signal Distribution", height=360), width="stretch")
 with d3:
     with st.container(border=True):
         pc = risk_df["inspection_priority"].value_counts().to_dict() if not risk_df.empty else {}
@@ -174,7 +174,7 @@ with d3:
                     "P3 – Routine": COLORS["success"],
                 },
                 "Inspection Priority Mix",
-                height=275,
+                height=360,
             ),
             width="stretch",
         )

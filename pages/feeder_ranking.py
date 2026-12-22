@@ -74,7 +74,7 @@ with c1:
             st.plotly_chart(plot_top_risk_feeders(risk_df, top_n=top_n, height=380), width="stretch")
 with c2:
     with st.container(border=True):
-        st.plotly_chart(plot_donut_counts(counts, RISK_COLORS, "Feeder Risk Classification", height=320), width="stretch")
+        st.plotly_chart(plot_donut_counts(counts, RISK_COLORS, "Feeder Risk Classification", height=360), width="stretch")
         st.caption("High-risk feeders should be scheduled first for human field verification.")
 
 # Per-feeder explainability drilldown
